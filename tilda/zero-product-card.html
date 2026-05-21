@@ -1,0 +1,712 @@
+<!-- T123 или Zero Block → Embed HTML: шаблон СТРАНИЦЫ ТОВАРА в каталоге Tilda Store -->
+<!-- На странице должны быть стандартные блоки товара (галерея + название) — их читает скрипт. -->
+<!-- Скрыть дубли: в Контенте блоков Store на шаблоне отключите лишнее отображение или добавьте класс pf-store-native-hide -->
+
+<div id="pf-store-product" class="pf-card" aria-live="polite">
+  <p class="pf-loading">Загрузка карточки…</p>
+</div>
+
+<style>
+#pf-store-product.pf-card,
+#pf-store-product.pf-card * { box-sizing: border-box; }
+
+.pf-store-native-hide,
+.t-rec.pf-store-native-hide {
+  display: none !important;
+}
+
+#pf-store-product.pf-card {
+  --pf-bg: #FFFFFF;
+  --pf-text: #1A1A1A;
+  --pf-muted: #5c5c5c;
+  --pf-accent: #0066CC;
+  --pf-accent-hover: #0052a3;
+  --pf-success: #009933;
+  --pf-warning: #CC3300;
+  --pf-border: #e8e8e8;
+  --pf-doc-bg: #f4f4f5;
+  --pf-doc-border: #d4d4d8;
+  --pf-radius: 8px;
+  --pf-max: 1200px;
+  font-family: "Inter", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--pf-text);
+  background: var(--pf-bg);
+  max-width: var(--pf-max);
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+#pf-store-product .pf-loading { color: var(--pf-muted); }
+
+#pf-store-product .pf-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+#pf-store-product .pf-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+}
+
+#pf-store-product .pf-sku { margin: 0; font-size: 0.94rem; color: var(--pf-muted); }
+
+#pf-store-product .pf-badge {
+  display: inline-flex;
+  padding: 4px 12px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+#pf-store-product .pf-badge--stock {
+  background: rgba(0, 153, 51, 0.12);
+  color: var(--pf-success);
+}
+
+#pf-store-product .pf-badge--vat {
+  background: #f0f4f8;
+  color: var(--pf-muted);
+  font-weight: 500;
+}
+
+#pf-store-product .pf-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) 1fr;
+  gap: 32px 40px;
+  align-items: start;
+}
+
+#pf-store-product .pf-gallery-main {
+  aspect-ratio: 1;
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+  border: 1px solid var(--pf-border);
+  background: #f8f8f8;
+}
+
+#pf-store-product .pf-gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#pf-store-product .pf-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+#pf-store-product .pf-thumb {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 2px solid var(--pf-border);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff;
+}
+
+#pf-store-product .pf-thumb--active { border-color: var(--pf-accent); }
+
+#pf-store-product .pf-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#pf-store-product .pf-short-desc { margin: 0 0 18px; font-size: 1.05rem; }
+
+#pf-store-product .pf-price-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  margin-bottom: 18px;
+}
+
+#pf-store-product .pf-price {
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-weight: 700;
+}
+
+#pf-store-product .pf-price-unit { font-size: 0.94rem; color: var(--pf-muted); }
+
+#pf-store-product .pf-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+#pf-store-product .pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--pf-radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+#pf-store-product .pf-btn-primary {
+  background: var(--pf-accent);
+  color: #fff;
+  border-color: var(--pf-accent);
+}
+
+#pf-store-product .pf-btn-primary:hover {
+  background: var(--pf-accent-hover);
+  border-color: var(--pf-accent-hover);
+}
+
+#pf-store-product .pf-btn-document {
+  background: var(--pf-doc-bg);
+  color: var(--pf-text);
+  border-color: var(--pf-doc-border);
+}
+
+#pf-store-product .pf-btn-document:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+#pf-store-product .pf-btn-document[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+#pf-store-product .pf-edo-note {
+  margin: 0 0 22px;
+  font-size: 0.88rem;
+  color: var(--pf-muted);
+}
+
+#pf-store-product .pf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 2px solid var(--pf-border);
+}
+
+#pf-store-product .pf-tab {
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--pf-muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+}
+
+#pf-store-product .pf-tab--active {
+  color: var(--pf-accent);
+  border-bottom-color: var(--pf-accent);
+}
+
+#pf-store-product .pf-tab-panels { padding-top: 18px; }
+
+#pf-store-product .pf-tab-panel[hidden] { display: none !important; }
+
+#pf-store-product .pf-tech-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+}
+
+#pf-store-product .pf-tech-table dt,
+#pf-store-product .pf-tech-table dd {
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+#pf-store-product .pf-tech-table dt {
+  font-weight: 600;
+  font-size: 0.88rem;
+  background: #fafafa;
+}
+
+#pf-store-product .pf-tech-table dd { font-size: 0.94rem; }
+
+#pf-store-product .pf-tech-row:last-child dt,
+#pf-store-product .pf-tech-table .pf-tech-row:last-child dd { border-bottom: none; }
+
+#pf-store-product .pf-prose {
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+#pf-store-product .pf-prose ul,
+#pf-store-product .pf-prose ol { padding-left: 1.25rem; }
+
+#pf-store-product .pf-prose p { margin: 0 0 12px; }
+
+#pf-store-product .pf-empty {
+  color: var(--pf-muted);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 768px) {
+  #pf-store-product .pf-grid { grid-template-columns: 1fr; }
+  #pf-store-product .pf-tech-table { grid-template-columns: 1fr; }
+  #pf-store-product .pf-tech-table dt { border-bottom: none; padding-bottom: 4px; }
+  #pf-store-product .pf-tech-table dd { padding-top: 0; }
+  #pf-store-product .pf-buttons { flex-direction: column; }
+  #pf-store-product .pf-btn { width: 100%; }
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  /* === НАСТРОЙКИ: измените один раз под ваш проект === */
+  var PF_STORE_CONFIG = {
+    vat: "22%",
+    edoNote: "Работаем с ЭДО (Диадок)",
+    priceUnitDefault: "за 1 кг",
+    /* Ссылка на форму «Запросить КП»: якорь блока #rec123456789 или URL */
+    kpLink: "#zayavka-kp",
+    /* Имена характеристик в каталоге Tilda (вкладка «Характеристики» товара) */
+    charPdf: "PDF",
+    charShortDesc: "Краткое описание",
+    charPriceUnit: "Единица цены",
+    charSpecsMode: "ТТХ формат",
+    /* service: не показывать в таблице ТТХ */
+    charSkip: ["PDF", "Краткое описание", "Единица цены", "ТТХ формат"],
+    pollAttempts: 80,
+    pollIntervalMs: 150
+  };
+
+  function escapeHtml(s) {
+    if (!s) return "";
+    var d = document.createElement("div");
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function qsa(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  function qs(sel, root) {
+    return (root || document).querySelector(sel);
+  }
+
+  function firstText(selectors, root) {
+    for (var i = 0; i < selectors.length; i++) {
+      var el = qs(selectors[i], root);
+      if (el && el.textContent.trim()) return el.textContent.trim();
+    }
+    return "";
+  }
+
+  function parsePrice(text) {
+    if (!text) return null;
+    var n = text.replace(/[^\d.,]/g, "").replace(",", ".");
+    var v = parseFloat(n);
+    return isNaN(v) ? null : v;
+  }
+
+  function formatPrice(n, fallbackText) {
+    if (n == null) return fallbackText || "";
+    try {
+      return new Intl.NumberFormat("ru-RU", {
+        style: "currency",
+        currency: "RUB",
+        maximumFractionDigits: 0
+      }).format(n);
+    } catch (e) {
+      return fallbackText || String(n);
+    }
+  }
+
+  function parseCharacteristics(root) {
+    var map = {};
+    var items = qsa(
+      ".t-store__prod-char-item, .t-store__product-characteristics__item, .js-store-char-item",
+      root
+    );
+    items.forEach(function (item) {
+      var name = firstText(
+        [".t-store__prod-char-name", ".js-store-char-name", ".t-store__product-characteristics__title"],
+        item
+      );
+      var value = firstText(
+        [".t-store__prod-char-value", ".js-store-char-value", ".t-store__product-characteristics__value"],
+        item
+      );
+      if (name) map[name.trim()] = value;
+    });
+    return map;
+  }
+
+  function collectImages(root) {
+    var urls = [];
+    var seen = {};
+    function add(u) {
+      if (!u || seen[u]) return;
+      seen[u] = true;
+      urls.push(u);
+    }
+
+    qsa(
+      ".t-store__prod-popup__slider .t-slds__bgimg, .t-store__prod-popup__gallery img, " +
+        ".t-store__product-snippet img, .js-store-prod-gallery img, .t-slds__bgimg",
+      root
+    ).forEach(function (el) {
+      var bg = el.style && el.style.backgroundImage;
+      if (bg && bg.indexOf("url") !== -1) {
+        var m = bg.match(/url\(['"]?([^'")]+)/);
+        if (m) add(m[1]);
+      }
+      if (el.src) add(el.src);
+      if (el.getAttribute("data-original")) add(el.getAttribute("data-original"));
+    });
+
+    var prod = qs(".js-product[data-product-img]", root) || qs(".js-product", root);
+    if (prod) add(prod.getAttribute("data-product-img"));
+
+    return urls.slice(0, 3);
+  }
+
+  function specsFromChars(chars, skip) {
+    var rows = [];
+    Object.keys(chars).forEach(function (key) {
+      if (skip.indexOf(key) !== -1) return;
+      if (chars[key]) rows.push({ param: key, value: chars[key] });
+    });
+    return rows;
+  }
+
+  function extractFromStorePage() {
+    var root = document;
+    var name = firstText([
+      ".js-store-prod-name",
+      ".t-store__prod-popup__name",
+      ".t-store__product-title",
+      "h1.js-product-name"
+    ], root);
+
+    var sku = firstText([
+      ".js-store-prod-sku",
+      ".t-store__prod-popup__sku",
+      ".t-store__product-sku"
+    ], root);
+
+    var priceRaw = firstText([
+      ".js-product-price",
+      ".t-store__prod-popup__price-value",
+      ".t-store__product-price"
+    ], root);
+
+    var price = parsePrice(priceRaw);
+    var chars = parseCharacteristics(root);
+    var images = collectImages(root);
+
+    var shortDesc =
+      chars[PF_STORE_CONFIG.charShortDesc] ||
+      firstText([".t-store__prod-popup__descr-short", ".t-store__prod-popup__text"], root);
+
+    var pdfUrl = (chars[PF_STORE_CONFIG.charPdf] || "").trim();
+    if (pdfUrl && pdfUrl.indexOf("http") !== 0 && pdfUrl.indexOf("/") !== 0) {
+      pdfUrl = "";
+    }
+
+    var priceUnit =
+      chars[PF_STORE_CONFIG.charPriceUnit] || PF_STORE_CONFIG.priceUnitDefault;
+
+    var specsMode = (chars[PF_STORE_CONFIG.charSpecsMode] || "auto").toLowerCase();
+    var specsRows = specsFromChars(chars, PF_STORE_CONFIG.charSkip);
+
+    var descrHtml = "";
+    var descrEl = qs(
+      ".t-store__prod-popup__descr, .t-store__product-description, .js-store-prod-descr, .t-store__tabs__content-active",
+      root
+    );
+    if (descrEl) descrHtml = descrEl.innerHTML;
+
+    var inv = "";
+    var prodEl = qs(".js-product[data-product-inv]", root);
+    if (prodEl) inv = prodEl.getAttribute("data-product-inv");
+
+    var inStock = inv !== "0";
+
+    if (!name && !sku) return null;
+
+    return {
+      name: name,
+      sku: sku,
+      price: price,
+      priceDisplay: formatPrice(price, priceRaw),
+      priceUnit: priceUnit,
+      shortDesc: shortDesc,
+      pdfUrl: pdfUrl,
+      images: images,
+      specsMode: specsMode,
+      specsRows: specsRows,
+      descrHtml: descrHtml,
+      inStock: inStock
+    };
+  }
+
+  function buildKpLink(data) {
+    var base = PF_STORE_CONFIG.kpLink || "#";
+    var q =
+      "product=" +
+      encodeURIComponent(data.name || "") +
+      "&sku=" +
+      encodeURIComponent(data.sku || "");
+    if (base.indexOf("#") === 0 && base.indexOf("?") === -1) {
+      return base + "?" + q;
+    }
+    if (base.indexOf("?") === -1) return base + "?" + q;
+    return base + "&" + q;
+  }
+
+  function renderTable(rows) {
+    if (!rows.length) return '<p class="pf-empty">Характеристики не указаны.</p>';
+    return (
+      '<dl class="pf-tech-table">' +
+      rows
+        .map(function (r) {
+          return (
+            '<div class="pf-tech-row"><dt>' +
+            escapeHtml(r.param) +
+            "</dt><dd>" +
+            escapeHtml(r.value) +
+            "</dd></div>"
+          );
+        })
+        .join("") +
+      "</dl>"
+    );
+  }
+
+  function renderSpecsPanel(data) {
+    var mode = data.specsMode;
+    if (mode === "table" || (mode === "auto" && data.specsRows.length > 0)) {
+      return renderTable(data.specsRows);
+    }
+    if (data.descrHtml) {
+      return '<div class="pf-prose">' + data.descrHtml + "</div>";
+    }
+    return '<p class="pf-empty">Добавьте характеристики или описание во вкладках товара в каталоге Tilda.</p>';
+  }
+
+  function buildGallery(images, alt) {
+    if (!images.length) {
+      return (
+        '<div class="pf-gallery-main"><img src="" alt="" style="opacity:0.2"></div>'
+      );
+    }
+    var main = images[0];
+    var thumbs =
+      images.length > 1
+        ? '<div class="pf-thumbs">' +
+          images
+            .map(function (url, i) {
+              return (
+                '<button type="button" class="pf-thumb' +
+                (i === 0 ? " pf-thumb--active" : "") +
+                '" data-pf-img="' +
+                escapeHtml(url) +
+                '"><img src="' +
+                escapeHtml(url) +
+                '" alt=""></button>'
+              );
+            })
+            .join("") +
+          "</div>"
+        : "";
+    return (
+      '<div class="pf-gallery-main"><img id="pf-store-main-img" src="' +
+      escapeHtml(main) +
+      '" alt="' +
+      escapeHtml(alt) +
+      '"></div>' +
+      thumbs
+    );
+  }
+
+  function renderCard(data) {
+    var pdfHref = data.pdfUrl || "#";
+    var pdfDisabled = !data.pdfUrl;
+    var stockLabel = data.inStock ? "В наличии" : "Под заказ";
+    var stockClass = data.inStock ? "pf-badge pf-badge--stock" : "pf-badge";
+
+    return (
+      '<header class="pf-header">' +
+      '<div><h1 class="pf-title">' +
+      escapeHtml(data.name) +
+      '</h1><p class="pf-sku">Артикул: ' +
+      escapeHtml(data.sku) +
+      "</p></div>" +
+      '<span class="' +
+      stockClass +
+      '">' +
+      stockLabel +
+      "</span></header>" +
+      '<div class="pf-grid"><figure class="pf-gallery">' +
+      buildGallery(data.images, data.name) +
+      "</figure><div class="pf-content">" +
+      (data.shortDesc
+        ? '<p class="pf-short-desc">' + escapeHtml(data.shortDesc) + "</p>"
+        : "") +
+      '<div class="pf-price-box"><div><span class="pf-price">' +
+      escapeHtml(data.priceDisplay) +
+      '</span> <span class="pf-price-unit">' +
+      escapeHtml(data.priceUnit) +
+      '</span></div><span class="pf-badge pf-badge--vat">НДС ' +
+      escapeHtml(PF_STORE_CONFIG.vat) +
+      "</span></div>" +
+      '<div class="pf-buttons">' +
+      '<a class="pf-btn pf-btn-primary" data-pf-kp="1" href="' +
+      escapeHtml(buildKpLink(data)) +
+      '"><span aria-hidden="true">📞</span> Запросить КП / Связаться</a>' +
+      '<a class="pf-btn pf-btn-document" href="' +
+      escapeHtml(pdfHref) +
+      '" target="_blank" rel="noopener noreferrer"' +
+      (pdfDisabled ? ' aria-disabled="true"' : "") +
+      '><span aria-hidden="true">📄</span> Техническое описание (PDF)</a>' +
+      "</div>" +
+      '<p class="pf-edo-note">' +
+      escapeHtml(PF_STORE_CONFIG.edoNote) +
+      "</p>" +
+      '<nav class="pf-tabs" role="tablist">' +
+      '<button type="button" class="pf-tab pf-tab--active" data-pf-tab="specs">Технические характеристики</button>' +
+      '<button type="button" class="pf-tab" data-pf-tab="desc">Описание</button>' +
+      "</nav>" +
+      '<div class="pf-tab-panels">' +
+      '<section class="pf-tab-panel" data-pf-panel="specs">' +
+      renderSpecsPanel(data) +
+      "</section>" +
+      '<section class="pf-tab-panel" data-pf-panel="desc" hidden>' +
+      (data.descrHtml
+        ? '<div class="pf-prose">' + data.descrHtml + "</div>"
+        : '<p class="pf-empty">Нет дополнительного описания.</p>') +
+      "</section></div></div></div>"
+    );
+  }
+
+  function bindTabs(container) {
+    var tabs = qsa(".pf-tab", container);
+    var panels = qsa(".pf-tab-panel", container);
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var id = tab.getAttribute("data-pf-tab");
+        tabs.forEach(function (t) {
+          t.classList.toggle("pf-tab--active", t === tab);
+        });
+        panels.forEach(function (p) {
+          var show = p.getAttribute("data-pf-panel") === id;
+          if (show) p.removeAttribute("hidden");
+          else p.setAttribute("hidden", "");
+        });
+      });
+    });
+  }
+
+  function bindGallery(container) {
+    var main = qs("#pf-store-main-img", container);
+    if (!main) return;
+    qsa(".pf-thumb", container).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var url = btn.getAttribute("data-pf-img");
+        if (url) main.src = url;
+        qsa(".pf-thumb", container).forEach(function (b) {
+          b.classList.toggle("pf-thumb--active", b === btn);
+        });
+      });
+    });
+  }
+
+  function injectJsonLd(data) {
+    var script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: data.name,
+      sku: data.sku,
+      description: data.shortDesc || data.name,
+      image: data.images,
+      offers: {
+        "@type": "Offer",
+        price: data.price != null ? String(data.price) : undefined,
+        priceCurrency: "RUB",
+        availability: data.inStock
+          ? "https://schema.org/InStock"
+          : "https://schema.org/PreOrder"
+      }
+    });
+    document.head.appendChild(script);
+  }
+
+  function hideNativeDuplicates() {
+    qsa(
+      ".t-store__prod-popup__title, .t-store__prod-popup__price, .js-store-prod-name, .t-store__prod-popup__btn-wrapper"
+    ).forEach(function (el) {
+      var rec = el.closest(".t-rec");
+      if (rec && !rec.querySelector("#pf-store-product")) {
+        rec.classList.add("pf-store-native-hide");
+      }
+    });
+  }
+
+  function init() {
+    var host = document.getElementById("pf-store-product");
+    if (!host) return;
+
+    var attempts = 0;
+    var timer = setInterval(function () {
+      attempts++;
+      var data = extractFromStorePage();
+      if (data && data.name) {
+        clearInterval(timer);
+        host.innerHTML = renderCard(data);
+        host.setAttribute("aria-busy", "false");
+        bindTabs(host);
+        bindGallery(host);
+        injectJsonLd(data);
+        hideNativeDuplicates();
+        return;
+      }
+      if (attempts >= PF_STORE_CONFIG.pollAttempts) {
+        clearInterval(timer);
+        host.innerHTML =
+          '<p class="pf-empty">Не удалось загрузить данные товара. Проверьте: на шаблоне страницы товара есть блоки каталога (галерея, название), товар опубликован.</p>';
+      }
+    }, PF_STORE_CONFIG.pollIntervalMs);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>

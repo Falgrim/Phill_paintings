@@ -1,0 +1,23 @@
+<!-- T123 в ПОДВАЛЕ проекта (рекомендуется) или HTML в head в настройках сайта -->
+<!-- Инструкция: docs/TILDA_STORE_SETUP.md → Шаг 2 -->
+<!-- Скрывает корзину / «Купить» в шапке Store. Кастомная карточка + «Запросить КП». -->
+<style>
+  /* Иконка корзины в меню и виджеты корзины */
+  a[href*="tcart"],
+  a[href*="#order"],
+  .t706__carticon,
+  .t706__cartwin,
+  .t-store__card__btn-text,
+  .t-store__prod-popup__btn-wrapper,
+  .t-store__prod-popup__btn,
+  .t-store__product-popup .t-store__card__btn,
+  .js-store-prod-btn,
+  .t-store__prod-popup__btn-text {
+    display: none !important;
+  }
+
+  /* Кнопка «в корзину» в карточках каталога ST320 */
+  .t-store__card .t-store__card__btn {
+    display: none !important;
+  }
+</style>
